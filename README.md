@@ -1,5 +1,5 @@
 # The Bully Leader Election Algorithm
-
+ 
 ## 1. Objectives
 
 * Understand how the **Bully Algorithm** elects a leader in an all-to-all mesh network without shared memory.
