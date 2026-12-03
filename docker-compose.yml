@@ -55,4 +55,5 @@ services:
 
 networks:
   bully_net:
+    name: bully_net
     driver: bridge
