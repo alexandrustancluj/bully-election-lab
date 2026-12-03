@@ -143,18 +143,18 @@ Complete the following exercises and record your observations and answers.
 1. Make sure all 7 nodes are running (`docker compose up -d`) and **Node 7** is the leader (`python3 status.py`).
 2. Find the exact name of your Compose bridge network, create an isolated network (`isolated_net`), and move `node6` and `node7` onto it:
    ```bash
-   MAIN_NET=bully_net
+   
    docker network create isolated_net
-   docker network disconnect "\$MAIN_NET" node6
-   docker network disconnect "\$MAIN_NET" node7
+   docker network disconnect bully_net node6
+   docker network disconnect bully_net node7
    docker network connect isolated_net node6
    docker network connect isolated_net node7
    ```
 3. Wait 6 seconds, then run `python3 status.py` to inspect all 7 nodes.
 4. Now heal the network partition by reconnecting `node6` and `node7` back to `$MAIN_NET`:
    ```bash
-   docker network connect "\$MAIN_NET" node6
-   docker network connect "\$MAIN_NET" node7
+   docker network connect bully_net node6
+   docker network connect bully_net node7
    ```
 5. Wait another 6 seconds and run `python3 status.py` again.
 6. **Observe & Answer:**
