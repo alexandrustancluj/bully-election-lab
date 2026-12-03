@@ -143,7 +143,7 @@ Complete the following exercises and record your observations and answers.
 1. Make sure all 7 nodes are running (`docker compose up -d`) and **Node 7** is the leader (`python3 status.py`).
 2. Find the exact name of your Compose bridge network, create an isolated network (`isolated_net`), and move `node6` and `node7` onto it:
    ```bash
-   MAIN_NET=\$(docker network ls --filter name=bully_net --format "{{.Name}}")
+   MAIN_NET=bully_net
    docker network create isolated_net
    docker network disconnect "\$MAIN_NET" node6
    docker network disconnect "\$MAIN_NET" node7
